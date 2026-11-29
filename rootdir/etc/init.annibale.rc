@@ -38,10 +38,10 @@ on post-fs-data
 # shutdown with the cable plugged in and a later charger insertion show the
 # offline charging screen instead of booting Android.
 on property:sys.shutdown.requested=0userrequested
-    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/xm_poweroff_charging.sh
+    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/xm_poweroff_charging
 
 on property:sys.shutdown.requested=0powercenter,timed_shutdown
-    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/xm_poweroff_charging.sh
+    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/xm_poweroff_charging
 
 on property:sys.shutdown.requested=0thermal,battery
-    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/xm_poweroff_charging.sh
+    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/xm_poweroff_charging

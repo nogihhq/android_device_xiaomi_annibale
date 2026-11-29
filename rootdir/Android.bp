@@ -125,8 +125,12 @@ prebuilt_etc {
     vendor: true,
 }
 
-sh_binary {
-    name: "xm_poweroff_charging.sh",
-    src: "bin/xm_poweroff_charging.sh",
+cc_binary {
+    name: "xm_poweroff_charging",
+    srcs: ["bin/xm_poweroff_charging.cpp"],
     vendor: true,
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
 }
