@@ -11,9 +11,15 @@
 #
 # The flag lives in the raw `charger` partition (charger_partition.ko), so it
 # survives power loss; the bootloader rewrites it once it has shown the screen.
+#
+# The node is opened read-write (no O_CREAT) on purpose: `echo > node` would
+# create the file and therefore need directory write access, which SELinux
+# neverallows on sysfs_type (system/sepolicy/private/domain.te).
 
 node=/sys/devices/platform/soc/soc:charger_partition/charger_partition_poweroffmode
 
 [ -e "$node" ] || exit 0
 
-echo 1 > "$node"
+exec 3<> "$node" || exit 1
+printf '1' >&3
+exec 3>&-

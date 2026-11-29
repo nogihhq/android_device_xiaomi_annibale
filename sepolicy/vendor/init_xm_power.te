@@ -2,5 +2,9 @@
 # xm_poweroff_charging.sh keeps the bootloader flag in the `charger` partition
 # set at shutdown, so the next power-on (power key or charger insertion) shows
 # the offline charging screen instead of booting Android.
+#
+# Only directory search plus file read/write is needed: the script opens the
+# node with exec 3<> (no O_CREAT) because granting directory write on sysfs_type
+# is neverallowed in system/sepolicy/private/domain.te.
 allow vendor_qti_init_shell vendor_sysfs_xm_power:dir r_dir_perms;
 allow vendor_qti_init_shell vendor_sysfs_xm_power:file rw_file_perms;
