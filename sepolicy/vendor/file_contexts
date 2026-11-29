@@ -167,3 +167,6 @@
 /vendor/bin/nv_mac u:object_r:vendor_wcnss_service_exec:s0
 /data/vendor/mac_addr(/.*)? u:object_r:vendor_mac_vendor_data_file:s0
 /data/vendor/mbnconfig(/.*)? u:object_r:vendor_firmware_data_file:s0
+
+# Xiaomi offline charging helper, executed from init as vendor_qti_init_shell.
+/vendor/bin/xm_poweroff_charging\.sh u:object_r:vendor_qti_init_shell_exec:s0

@@ -1,25 +1,19 @@
 #!/vendor/bin/sh
 #
-# Xiaomi offline-charging hand-off.
+# Xiaomi offline charging handoff for annibale.
 #
-# The bootloader reads charger_partition_poweroffmode from the `charger`
-# partition on the next power-on. When it is 1 it draws the offline charging
-# screen instead of booting Android. Without it the PMIC powering up on VBUS
-# simply boots the system again ("phone turns itself on while charging").
+# This device's ABL does not implement the Android charger boot mode: with the
+# charger_partition flag cleared it always boots Android, both when shutting
+# down with the charger attached and when the charger is plugged into a
+# powered-off phone. Keeping the flag at 1 lets the bootloader show the offline
+# charging screen in both cases, while a power-key boot still starts the system
+# normally.
 #
-# This runs from init on sys.shutdown.requested, so only a real shutdown with
-# a cable attached sets the flag.
+# The flag lives in the raw `charger` partition (charger_partition.ko), so it
+# survives power loss; the bootloader rewrites it once it has shown the screen.
 
 node=/sys/devices/platform/soc/soc:charger_partition/charger_partition_poweroffmode
 
 [ -e "$node" ] || exit 0
-
-plugged=0
-for supply in usb wireless; do
-    online=$(cat /sys/class/power_supply/$supply/online 2>/dev/null)
-    [ "$online" = "1" ] && plugged=1
-done
-
-[ "$plugged" = "1" ] || exit 0
 
 echo 1 > "$node"

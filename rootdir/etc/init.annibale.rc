@@ -34,13 +34,14 @@ on post-fs-data
     mkdir /mnt/vendor/persist/fingerprint/meta 0770 system system
     mkdir /mnt/vendor/persist/fingerprint/jiiov 0770 system system
 
-# Xiaomi offline charging: set the bootloader flag so a shutdown with the cable
-# plugged in shows the charging screen instead of booting Android again.
+# Xiaomi offline charging: keep the bootloader flag set at shutdown so both a
+# shutdown with the cable plugged in and a later charger insertion show the
+# offline charging screen instead of booting Android.
 on property:sys.shutdown.requested=0userrequested
-    exec u:r:init:s0 -- /vendor/bin/xm_poweroff_charging.sh
+    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/xm_poweroff_charging.sh
 
 on property:sys.shutdown.requested=0powercenter,timed_shutdown
-    exec u:r:init:s0 -- /vendor/bin/xm_poweroff_charging.sh
+    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/xm_poweroff_charging.sh
 
 on property:sys.shutdown.requested=0thermal,battery
-    exec u:r:init:s0 -- /vendor/bin/xm_poweroff_charging.sh
+    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/xm_poweroff_charging.sh

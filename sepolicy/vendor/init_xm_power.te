@@ -1,10 +1,6 @@
-# init runs xm_poweroff_charging.sh from sys.shutdown.requested: the script checks
-# whether a charger is attached and then sets the bootloader flag in the `charger`
-# partition so the next power-on shows the offline charging screen instead of
-# booting Android again.
-allow init vendor_sysfs_xm_power:dir r_dir_perms;
-allow init vendor_sysfs_xm_power:file rw_file_perms;
-allow init vendor_sysfs_usb_supply:dir r_dir_perms;
-allow init vendor_sysfs_usb_supply:file r_file_perms;
-allow init vendor_sysfs_battery_supply:dir r_dir_perms;
-allow init vendor_sysfs_battery_supply:file r_file_perms;
+# init runs the Xiaomi offline charging helper as vendor_qti_init_shell.
+# xm_poweroff_charging.sh keeps the bootloader flag in the `charger` partition
+# set at shutdown, so the next power-on (power key or charger insertion) shows
+# the offline charging screen instead of booting Android.
+allow vendor_qti_init_shell vendor_sysfs_xm_power:dir r_dir_perms;
+allow vendor_qti_init_shell vendor_sysfs_xm_power:file rw_file_perms;
