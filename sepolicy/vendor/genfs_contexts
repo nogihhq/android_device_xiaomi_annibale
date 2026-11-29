@@ -17,6 +17,8 @@ genfscon sysfs /devices/virtual/touch/touch_dev/gesture_single_tap_state u:objec
 genfscon sysfs /kernel/hardware_info_to_dump/hardw_info u:object_r:vendor_sysfs_hardwareinfo:s0
 
 # MCA
+# Charger partition (power-off charging flag written by init)
+genfscon sysfs /devices/platform/soc/soc:charger_partition u:object_r:vendor_sysfs_xm_power:s0
 genfscon sysfs /devices/platform/soc/soc:mca_bmd u:object_r:vendor_sysfs_xm_power:s0
 genfscon sysfs /devices/platform/soc/soc:mca_business_charger u:object_r:vendor_sysfs_xm_power:s0
 genfscon sysfs /devices/platform/soc/soc:mca_charge_interface u:object_r:vendor_sysfs_xm_power:s0

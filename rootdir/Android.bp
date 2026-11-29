@@ -126,7 +126,7 @@ prebuilt_etc {
 }
 
 sh_binary {
-    name: "init.camera.eeprom_backup_clean.sh",
-    src: "bin/init.camera.eeprom_backup_clean.sh",
+    name: "xm_poweroff_charging.sh",
+    src: "bin/xm_poweroff_charging.sh",
     vendor: true,
 }

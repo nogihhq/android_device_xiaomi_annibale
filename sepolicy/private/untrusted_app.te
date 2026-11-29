@@ -1,0 +1,8 @@
+# 允许支付宝/微信的 Sandbox 执行 ioctl（解决安全沙箱拦截）
+allow untrusted_app fuse:file ioctl;
+
+# 允许支付宝读取必要的系统属性（解决风控查户口拦截）
+allow untrusted_app shell_prop:file read;
+allow untrusted_app adbd_config_prop:file read;
+
+# 允许查找底层 mlipay 和 Soter 服务（确保指纹调用链路畅通）

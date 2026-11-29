@@ -1,0 +1,10 @@
+# Allow Settings (system_app) to read the Xiaomi/Qualcomm charging nodes so the
+# "charging details" screen can show the charger type and the quick charge tier.
+allow system_app vendor_sysfs_xm_power:dir r_dir_perms;
+allow system_app vendor_sysfs_xm_power:file r_file_perms;
+allow system_app vendor_sysfs_battery_supply:dir r_dir_perms;
+allow system_app vendor_sysfs_battery_supply:file r_file_perms;
+allow system_app vendor_sysfs_qcom_battery:dir r_dir_perms;
+allow system_app vendor_sysfs_qcom_battery:file r_file_perms;
+allow system_app vendor_sysfs_usb_supply:dir r_dir_perms;
+allow system_app vendor_sysfs_usb_supply:file r_file_perms;

@@ -4,9 +4,6 @@
 #
 
 on early-boot
-    # Purge stale CAMX EEPROM backups so provider rebuilds them from
-    # live OTP (mixed-ROM /data carry-over can poison the DualSAT OFE)
-    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.camera.eeprom_backup_clean.sh
     chown system graphics /sys/bus/platform/devices/soc:xiaomi_fingerprint/fingerdown
     chmod 0664 /sys/bus/platform/devices/soc:xiaomi_fingerprint/fingerdown
 
@@ -36,3 +33,14 @@ on post-fs-data
     mkdir /data/vendor/fpdump/qfs4008 0777 system system
     mkdir /mnt/vendor/persist/fingerprint/meta 0770 system system
     mkdir /mnt/vendor/persist/fingerprint/jiiov 0770 system system
+
+# Xiaomi offline charging: set the bootloader flag so a shutdown with the cable
+# plugged in shows the charging screen instead of booting Android again.
+on property:sys.shutdown.requested=0userrequested
+    exec u:r:init:s0 -- /vendor/bin/xm_poweroff_charging.sh
+
+on property:sys.shutdown.requested=0powercenter,timed_shutdown
+    exec u:r:init:s0 -- /vendor/bin/xm_poweroff_charging.sh
+
+on property:sys.shutdown.requested=0thermal,battery
+    exec u:r:init:s0 -- /vendor/bin/xm_poweroff_charging.sh

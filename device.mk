@@ -159,13 +159,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display/display_id_4630947238302509459.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630947238302509459.xml
 
-# Dolby
-# DolbyAtmos 模块在本机的 manifest 里没有对应仓库（上游设备树假设存在
-# vendor/dolby 之类的 project），直接写进 PRODUCT_PACKAGES 会让
-# build/make/core/main.mk:1074 报 "non-existent modules" 并中断编译。
-# 若以后加入了该模块的仓库，把下面这行取消注释即可。
-# PRODUCT_PACKAGES += \
-#     DolbyAtmos
+# Dolby (PixelOS DolbyAtmos app; repo pinned in .repo/local_manifests/vendor-dolby.xml,
+# talks to the stock vendor.dolby.dms HAL / dap_hw effect libhwdapaidl.so)
+PRODUCT_PACKAGES += \
+     DolbyAtmos
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -377,7 +374,6 @@ PRODUCT_PACKAGES += \
 
 # Rootdir
 PRODUCT_PACKAGES += \
-    init.camera.eeprom_backup_clean.sh \
     init.class_main.sh \
     init.kernel.init_boot-memory.sh \
     init.kernel.post_boot-memory.sh \
@@ -399,7 +395,8 @@ PRODUCT_PACKAGES += \
     init.recovery.qcom.rc \
     init.target.rc \
     ueventd-odm.rc \
-    ueventd.qcom.rc
+    ueventd.qcom.rc \
+    xm_poweroff_charging.sh
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
@@ -549,3 +546,15 @@ PRODUCT_COPY_FILES += \
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/annibale/annibale-vendor.mk)
+
+PRODUCT_COPY_FILES += \
+     $(LOCAL_PATH)/configs/display/display_id_4630947238302509459.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630947238302509459.xml
+
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.vendor.sys.pay.ifaa=1 \
+    persist.vendor.sys.pay.soter=1
+
+PRODUCT_PACKAGES += \
+ # HWUI
+    TARGET_USES_VULKAN := true
