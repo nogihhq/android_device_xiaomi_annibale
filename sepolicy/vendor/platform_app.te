@@ -12,7 +12,13 @@ allow platform_app_36 proc_pressure_mem:file { getattr open read write };
 # 只放行 hal_mlipay_service。vendor_hal_qspmhal_service 有全局 neverallow
 # （recovery_sepolicy.cil:142109 的 base_typeattr_1472 = 全部非豁免 domain 均不可 find），
 # 任何 app 域都对它 find 会直接触发 neverallow，绝不能加。
-allow platform_app_36 hal_mlipay_service:service_manager find;
+# 用 platform_app_all 而不是 platform_app_36：IFAA 闭源 APK 升级 targetSdk 会换域。
+# IFAA 拿到服务句柄后还要 binder call 到 mlipay HAL，只 find 不够
+# （实测 avc: scontext=u:r:platform_app_36:s0 tcontext=u:r:hal_mlipay_default:s0 tclass=binder { call }）。
+# hal_client_domain() 只能作用于具体 type，不能作用于属性，所以这里手写等效规则。
+allow platform_app_all hal_mlipay_service:service_manager find;
+allow platform_app_all hal_mlipay_default:binder { call transfer };
+allow platform_app_all hal_mlipay_default:fd use;
 
 # Soter Service for WeChat Pay
 hal_client_domain(platform_app, vendor_hal_soter)

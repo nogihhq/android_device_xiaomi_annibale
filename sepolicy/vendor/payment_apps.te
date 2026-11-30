@@ -1,0 +1,34 @@
+# 支付类应用的专用域。
+#
+# 支付宝/微信内嵌的小米指纹支付 SDK 会直连 vendor HAL：
+#   vendor.xiaomi.hardware.mlipay、vendor.qti.hardware.soter、
+#   vendor.qti.hardware.fingerprint(IQfpExtendedFingerprint)、
+#   vendor.xiaomi.hardware.fx.tunnel、android.hardware.biometrics.fingerprint
+# 这些 service 类型要么由 hal_attribute_service() 生成 neverallow（只有
+# *_client/*_server 属性成员能 find），要么带 protected_service（system/sepolicy/
+# private/app_neverallows.te:261 禁止 all_untrusted_apps find），所以
+# untrusted_app* 无论怎么加 allow 都过不了 neverallow 检查。
+# 给支付类应用单独一个 app 域，即可以合规方式成为这些 HAL 的 client。
+type payment_apps, domain;
+app_domain(payment_apps)
+
+# ---- 应用数据与基础文件访问（最小集，遵循 untrusted_app_all 的写法）----
+allow payment_apps app_data_file:dir create_dir_perms;
+allow payment_apps app_data_file:file create_file_perms;
+allow payment_apps app_data_file:{ lnk_file sock_file fifo_file } create_file_perms;
+allow payment_apps privapp_data_file:file r_file_perms;
+allow payment_apps dalvikcache_data_file:file r_file_perms;
+
+# ---- 指纹 / 支付 HAL 客户端 ----
+# hal_client_domain 会把本域加进 hal_fingerprint_client / vendor_hal_soter_client，
+# 从而绕过 hal_attribute_service() 的 neverallow；本域不在 all_untrusted_apps 里，
+# 因此 protected_service 的 neverallow 也不适用。
+hal_client_domain(payment_apps, hal_fingerprint)
+hal_client_domain(payment_apps, vendor_hal_soter)
+
+# 小米私有 HAL：mlipay 与 fingerprint 扩展
+allow payment_apps hal_mlipay_service:service_manager find;
+allow payment_apps hal_mlipay_default:binder { call transfer };
+allow payment_apps hal_mlipay_default:fd use;
+allow payment_apps vendor_hal_fingerprint_service_xiaomi:service_manager find;
+# binder/fd 已由上面的 hal_client_domain(payment_apps, hal_fingerprint) 覆盖
