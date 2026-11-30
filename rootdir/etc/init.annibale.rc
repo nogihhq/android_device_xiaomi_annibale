@@ -37,11 +37,15 @@ on post-fs-data
 # Xiaomi offline charging: keep the bootloader flag set at shutdown so both a
 # shutdown with the cable plugged in and a later charger insertion show the
 # offline charging screen instead of booting Android.
+#
+# The helper runs as the system uid: the sysfs flag node is 0660 system:system
+# and vendor_qti_init_shell can never get CAP_DAC_OVERRIDE (neverallow in
+# system/sepolicy/private/domain.te), so a root process cannot open it.
 on property:sys.shutdown.requested=0userrequested
-    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/xm_poweroff_charging
+    exec u:r:vendor_qti_init_shell:s0 system system -- /vendor/bin/xm_poweroff_charging
 
 on property:sys.shutdown.requested=0powercenter,timed_shutdown
-    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/xm_poweroff_charging
+    exec u:r:vendor_qti_init_shell:s0 system system -- /vendor/bin/xm_poweroff_charging
 
 on property:sys.shutdown.requested=0thermal,battery
-    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/xm_poweroff_charging
+    exec u:r:vendor_qti_init_shell:s0 system system -- /vendor/bin/xm_poweroff_charging
