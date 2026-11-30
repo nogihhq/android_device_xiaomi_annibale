@@ -1,5 +1,0 @@
-# 支付类应用改用 payment_apps 域（指纹支付 SDK 需要直连 vendor HAL）。
-# 新增应用时在这里加一行即可。
-user=_app name=com.eg.android.AlipayGphone        domain=payment_apps type=app_data_file levelFrom=all
-user=_app name=com.tencent.mm                     domain=payment_apps type=app_data_file levelFrom=all
-user=_app name=org.ifaa.aidl.manager              domain=payment_apps type=app_data_file levelFrom=all
