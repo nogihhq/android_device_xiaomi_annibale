@@ -1524,10 +1524,10 @@
             <item value="-97" />
         </int-array>
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-113" />
+            <item value="-105" />
+            <item value="-97" />
         </int-array>
         <boolean name="carrier_volte_available_bool" value="true" />
         <boolean name="carrier_vt_available_bool" value="true" />
@@ -1650,10 +1650,10 @@
         <boolean name="allow_ut_when_wifi_on_bool" value="true" />
         <boolean name="always_send_plmn_name_bool" value="true" />
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-118" />
+            <item value="-114" />
+            <item value="-105" />
         </int-array>
     </carrier_config>
     <carrier_config mcc="460" mnc="02">
@@ -1665,10 +1665,10 @@
             <item value="-97" />
         </int-array>
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-113" />
+            <item value="-105" />
+            <item value="-97" />
         </int-array>
         <boolean name="carrier_volte_available_bool" value="true" />
         <boolean name="carrier_vt_available_bool" value="true" />
@@ -1791,10 +1791,10 @@
         <boolean name="vonr_setting_visibility_bool" value="false" />
         <boolean name="always_send_plmn_name_bool" value="true" />
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-113" />
+            <item value="-105" />
+            <item value="-97" />
         </int-array>
     </carrier_config>
     <carrier_config mcc="460" mnc="04">
@@ -1867,10 +1867,10 @@
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false" />
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-113" />
+            <item value="-105" />
+            <item value="-97" />
         </int-array>
     </carrier_config>
     <carrier_config mcc="460" mnc="05">
@@ -1903,10 +1903,10 @@
         <boolean name="vonr_setting_visibility_bool" value="false" />
         <boolean name="always_send_plmn_name_bool" value="true" />
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-113" />
+            <item value="-105" />
+            <item value="-97" />
         </int-array>
     </carrier_config>
     <carrier_config mcc="460" mnc="06">
@@ -1953,10 +1953,10 @@
         <boolean name="allow_ut_when_wifi_on_bool" value="true" />
         <boolean name="always_send_plmn_name_bool" value="true" />
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-118" />
+            <item value="-114" />
+            <item value="-105" />
         </int-array>
     </carrier_config>
     <carrier_config mcc="460" mnc="07">
@@ -1968,10 +1968,10 @@
             <item value="-97" />
         </int-array>
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-113" />
+            <item value="-105" />
+            <item value="-97" />
         </int-array>
         <boolean name="carrier_volte_available_bool" value="true" />
         <boolean name="carrier_vt_available_bool" value="true" />
@@ -2051,10 +2051,10 @@
             <item value="-97" />
         </int-array>
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-113" />
+            <item value="-105" />
+            <item value="-97" />
         </int-array>
         <boolean name="carrier_volte_available_bool" value="true" />
         <boolean name="carrier_vt_available_bool" value="true" />
@@ -2170,10 +2170,10 @@
         <boolean name="allow_ut_when_wifi_on_bool" value="true" />
         <boolean name="always_send_plmn_name_bool" value="true" />
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-118" />
+            <item value="-114" />
+            <item value="-105" />
         </int-array>
     </carrier_config>
     <carrier_config mcc="460" mnc="10">
@@ -2185,10 +2185,10 @@
             <string name="roaming_protocol">IPV4V6</string>
         </map>
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-113" />
+            <item value="-105" />
+            <item value="-97" />
         </int-array>
     </carrier_config>
     <carrier_config mcc="460" mnc="11">
@@ -2242,10 +2242,10 @@
         <boolean name="vonr_setting_visibility_bool" value="false" />
         <boolean name="always_send_plmn_name_bool" value="true" />
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-113" />
+            <item value="-105" />
+            <item value="-97" />
         </int-array>
     </carrier_config>
     <carrier_config mcc="460" mnc="12">
@@ -2287,10 +2287,10 @@
         <boolean name="vonr_setting_visibility_bool" value="false" />
         <boolean name="always_send_plmn_name_bool" value="true" />
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-113" />
+            <item value="-105" />
+            <item value="-97" />
         </int-array>
     </carrier_config>
     <carrier_config mcc="460" mnc="13">
@@ -2302,10 +2302,10 @@
             <item value="-97" />
         </int-array>
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-113" />
+            <item value="-105" />
+            <item value="-97" />
         </int-array>
         <boolean name="carrier_volte_available_bool" value="true" />
         <boolean name="carrier_vt_available_bool" value="true" />
@@ -2439,10 +2439,10 @@
         <boolean name="vonr_setting_visibility_bool" value="false" />
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
-            <item value="-115" />
-            <item value="-100" />
-            <item value="-90" />
-            <item value="-80" />
+            <item value="-120" />
+            <item value="-113" />
+            <item value="-105" />
+            <item value="-97" />
         </int-array>
     </carrier_config>
     <carrier_config mcc="310" mnc="00">
