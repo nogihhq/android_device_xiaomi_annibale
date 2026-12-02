@@ -295,7 +295,7 @@ PRODUCT_COPY_FILES += \
 
 # Lineage Health
 PRODUCT_PACKAGES += \
-    vendor.lineage.health-service.default
+    vendor.oem.health-service.default
 
 $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/xm_power/charger/smart_charge/smart_night)
 $(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
@@ -356,7 +356,7 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # Power
 $(call soong_config_set,power_libperfmgr,mode_extension_lib,//$(LOCAL_PATH):libpowermode-ext-annibale)
 PRODUCT_PACKAGES += \
-    android.hardware.power-service.lineage-libperfmgr \
+    android.hardware.power-service.oem-libperfmgr \
     libqti-perfd-client
 
 PRODUCT_COPY_FILES += \
