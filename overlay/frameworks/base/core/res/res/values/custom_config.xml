@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     uwu: OEM fast-charging detection for the sm8750 qcom battery driver.
+
+     BatteryService compares the contents of each "<path>;<value>" entry against
+     the trimmed file content; the first match flips EXTRA_OEM_FAST_CHARGING and
+     the upstream Settings/SystemUI code then reports "charging rapidly".
+
+     The qcom_battery driver exposes the negotiated charger type through
+     /sys/class/qcom-battery/real_type; the values below cover USB-PD / PPS and
+     the Qualcomm HVDCP families.  Validate (and trim) this list on hardware:
+       adb shell cat /sys/class/qcom-battery/real_type
+     with a fast charger plugged in.
+-->
+<resources>
+    <string-array name="config_oemFastChargerStatusPaths" translatable="false">
+        <item>/sys/class/qcom-battery/real_type;PD</item>
+        <item>/sys/class/qcom-battery/real_type;PD_PPS</item>
+        <item>/sys/class/qcom-battery/real_type;USB_HVDCP</item>
+        <item>/sys/class/qcom-battery/real_type;USB_HVDCP2</item>
+        <item>/sys/class/qcom-battery/real_type;USB_HVDCP3</item>
+        <item>/sys/class/qcom-battery/real_type;USB_HVDCP3_PPS</item>
+        <item>/sys/class/qcom-battery/real_type;USB_HVDCP3_CLASSA_18W</item>
+    </string-array>
+</resources>
