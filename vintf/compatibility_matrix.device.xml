@@ -784,7 +784,7 @@
          The LineageOS product matrix that used to declare these is no longer
          installed, so declare them here instead. -->
     <hal format="aidl" optional="true">
-        <name>vendor.lineage.health</name>
+        <name>vendor.oem.health</name>
         <version>1-2</version>
         <interface>
             <name>IChargingControl</name>
