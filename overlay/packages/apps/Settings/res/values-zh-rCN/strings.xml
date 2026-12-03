@@ -4,16 +4,25 @@
      SPDX-License-Identifier: Apache-2.0
 
      设置里 Lineage 新增条目缺失的简体中文翻译（上游 values-zh-rCN 未覆盖）。
-     新增条目时同步更新 packages/apps/Settings/res/values/custom_strings.xml 的英文原文。
+     资源名必须与 packages/apps/Settings 中的一致；新增条目时同步更新这里的英文意图。
 -->
 <resources>
     <!-- 充电控制 -->
     <string name="charging_control_title">充电控制</string>
+    <string name="charging_control_summary">自定义充电时间与电量限制</string>
+    <string name="charging_control_enable_title">启用充电控制</string>
+    <string name="charging_control_mode_title">充电模式</string>
+    <string name="charging_control_mode_auto_title">自动定时</string>
     <string name="charging_control_mode_auto_summary">根据已设置的闹钟自动决定何时开始充电</string>
+    <string name="charging_control_mode_custom_title">自定义时间</string>
     <string name="charging_control_mode_custom_summary">设定目标时间，到点充满</string>
+    <string name="charging_control_mode_limit_title">限制充电</string>
     <string name="charging_control_mode_limit_summary">充电限制在指定电量</string>
+    <string name="charging_control_start_time_title">开始时间</string>
     <string name="charging_control_start_time_summary">在 %s 之后开始充电时，充电控制生效</string>
+    <string name="charging_control_target_time_title">充满目标时间</string>
     <string name="charging_control_target_time_summary">电池将在 %s 前充满</string>
+    <string name="charging_control_limit_title">限制</string>
     <string name="charging_control_limit_summary">当前限制：%d%%</string>
     <string name="reset">重置</string>
 
