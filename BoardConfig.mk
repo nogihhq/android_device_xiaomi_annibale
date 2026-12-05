@@ -114,7 +114,12 @@ TARGET_NO_KERNEL_OVERRIDE := false
 # Qualcomm module trees live in kernel/xiaomi/sm8750-modules; entries are
 # <dir>[:kbuild] relative to TARGET_KERNEL_EXT_MODULE_ROOT.
 TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sm8750-modules
-TARGET_KERNEL_EXT_MODULES :=
+TARGET_KERNEL_EXT_MODULES := \
+    nxp/opensource/driver \
+    qcom/opensource/audio-kernel \
+    qcom/opensource/camera-kernel \
+    qcom/opensource/touch-drivers \
+    qcom/opensource/wlan/qcacld-3.0
 
 BOARD_DTB_CFG := device/xiaomi/annibale/configs/annibale-dtb.cfg
 BOARD_DTBO_CFG := device/xiaomi/annibale/configs/annibale-dtbo.cfg
