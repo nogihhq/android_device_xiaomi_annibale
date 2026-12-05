@@ -96,6 +96,37 @@ BOARD_BOOTCONFIG := \
     androidboot.usbcontroller=a600000.dwc3 \
     androidboot.vendor.qspa=true
 
+# Kernel source build switch (ANNIBALE_KERNEL_FROM_SOURCE=false -> prebuilt kernel tree)
+ANNIBALE_KERNEL_FROM_SOURCE ?= true
+
+ifeq ($(ANNIBALE_KERNEL_FROM_SOURCE),true)
+TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8750
+TARGET_KERNEL_ARCH := arm64
+TARGET_KERNEL_VERSION := 6.6
+TARGET_KERNEL_CLANG_VERSION := r563880c
+TARGET_KERNEL_CONFIG := \
+    gki_defconfig \
+    vendor/xiaomi_sm8750_common.config \
+    vendor/sun_consolidate.config \
+    vendor/annibale_consolidate.config \
+    vendor/annibale_perf.config
+TARGET_NO_KERNEL_OVERRIDE := false
+# Qualcomm module trees live in kernel/xiaomi/sm8750-modules; entries are
+# <dir>[:kbuild] relative to TARGET_KERNEL_EXT_MODULE_ROOT.
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sm8750-modules
+TARGET_KERNEL_EXT_MODULES :=
+
+BOARD_DTB_CFG := device/xiaomi/annibale/configs/annibale-dtb.cfg
+BOARD_DTBO_CFG := device/xiaomi/annibale/configs/annibale-dtbo.cfg
+
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(shell cat device/xiaomi/annibale/configs/vendor_dlkm.modules.load)
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := device/xiaomi/annibale/configs/vendor_dlkm.modules.blocklist
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(shell cat device/xiaomi/annibale/configs/vendor_boot.modules.load)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := device/xiaomi/annibale/configs/vendor_boot.modules.blocklist
+# Bring-up: tolerate modules listed in the prebuilt load list that this kernel does not build yet
+BOARD_KERNEL_MODULES_LOAD_ALLOW_MISSING := true
+
+else
 # Kernel prebuilt
 PREBUILT_PATH := device/xiaomi/annibale-kernel
 TARGET_NO_KERNEL_OVERRIDE := true
@@ -124,6 +155,8 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(RAMDISK_MODULES_PATH)/*.ko)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(patsubst %,$(RAMDISK_MODULES_PATH)/%,$(shell cat $(RAMDISK_MODULES_PATH)/modules.load))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD  := $(patsubst %,$(RAMDISK_MODULES_PATH)/%,$(shell cat $(RAMDISK_MODULES_PATH)/modules.load.recovery))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(RAMDISK_MODULES_PATH)/modules.blocklist
+
+endif
 
 # Partitions
 -include vendor/lineage/config/BoardConfigReservedSize.mk
