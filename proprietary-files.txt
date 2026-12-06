@@ -5738,7 +5738,7 @@ vendor/rfs/rfs_symlinks
 # WiFi Display
 # Xiaomi MAC address
 
-# ---- 2026-12-06 回补（4.0.6.0 切换后修复；overlay apk 仍不入清单） ----
+# ---- 2026-12-06 回补（4.0.6.0 切换后修复） ----
 system_ext/lib64/vendor.qti.hardware.display.config-V16-ndk.so
 vendor/lib64/libOpenCL.so
 vendor/lib64/libloc_core.so
