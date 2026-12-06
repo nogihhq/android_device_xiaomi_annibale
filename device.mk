@@ -345,9 +345,7 @@ PRODUCT_PACKAGES += \
     SystemUIResCommon \
     TelecommResCommon \
     TelephonyResCommon \
-    WifiResCommon \
-    WifiResTarget \
-    WifiResTarget_spf
+    WifiResCommon
 
 PRODUCT_PACKAGE_OVERLAYS += device/xiaomi/annibale/overlay
 
