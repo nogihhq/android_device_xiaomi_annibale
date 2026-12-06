@@ -346,6 +346,7 @@ PRODUCT_PACKAGES += \
     TelecommResCommon \
     TelephonyResCommon \
     WifiResCommon \
+    WifiResTarget \
     WifiResTarget_spf
 
 PRODUCT_PACKAGE_OVERLAYS += device/xiaomi/annibale/overlay
@@ -559,9 +560,3 @@ PRODUCT_PACKAGES += \
  # HWUI
     TARGET_USES_VULKAN := true
 
-# Static RROs from the 4.0.6.0 vendor image
-PRODUCT_PACKAGES += \
-    WifiResMainlineTarget \
-    WifiResMainlineTarget_spf \
-    WifiResTarget \
-    XpanResTarget_Vendor
