@@ -558,3 +558,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PACKAGES += \
  # HWUI
     TARGET_USES_VULKAN := true
+
+# Static RROs from the 4.0.6.0 vendor image
+PRODUCT_PACKAGES += \
+    WifiResMainlineTarget \
+    WifiResMainlineTarget_spf \
+    WifiResTarget \
+    XpanResTarget_Vendor
