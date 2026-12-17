@@ -1,5 +1,4 @@
 msm_sysstats.ko
-lb.ko
 msm_show_resume_irq.ko
 mhi.ko
 mhi_dev_uci.ko
@@ -9,11 +8,7 @@ pinctrl-spmi-mpp.ko
 gpio-mi-t1.ko
 pci-msm-drv.ko
 clk-scmi.ko
-evacc-tuna.ko
-debugcc-kera.ko
 debugcc-sun.ko
-debugcc-tuna.ko
-videocc-tuna.ko
 bam_dma.ko
 msm_gpi.ko
 qcom_cpuss_sleep_stats.ko
@@ -128,7 +123,6 @@ mca_charge_mievent.ko
 mca_workqueue.ko
 mca_qcom_smem.ko
 mca_qcom_panel.ko
-mca_ut_test.ko
 mca_platform_base.ko
 mca_platform_fg_ic_ops.ko
 mca_platform_buckchg_class.ko
@@ -190,11 +184,8 @@ cs_dsp.ko
 si_core_module.ko
 mem_object.ko
 qcom-rng.ko
-unfairmem.ko
 mi_mempool.ko
-mi_perf_memory.ko
 binder_prio.ko
-scene_swappiness.ko
 qcom_pil_info.ko
 rproc_qcom_common.ko
 qcom_q6v5.ko
@@ -220,16 +211,12 @@ nvmem_qfprom.ko
 rsmc_driver.ko
 ufs_ffu.ko
 dump_display.ko
-hangdetect.ko
 mi_stack.ko
 mi_ubt_test.ko
 bootmonitor.ko
 mi_trace.ko
 swinfo.ko
 perfmgr.ko
-migt.ko
-unionpower.ko
-powersave.ko
 ofpart.ko
 chipreg.ko
 block2mtd.ko
@@ -269,13 +256,6 @@ mac80211.ko
 qrtr-smd.ko
 qrtr-tun.ko
 qrtr-mhi.ko
-sla.ko
-miwill.ko
-minet.ko
-miicmpfilter.ko
-mibbr.ko
-ftun.ko
-matt.ko
 qca_cld3_kiwi_v2.ko
 cnss2.ko
 icnss2.ko
@@ -529,7 +509,6 @@ msm_hw_fence.ko
 msm-mmrm.ko
 stm_nfc_i2c.ko
 nxp-nci.ko
-process_monitor.ko
 qcedev-mod_dlkm.ko
 qcrypto-msm_dlkm.ko
 qce50_dlkm.ko
