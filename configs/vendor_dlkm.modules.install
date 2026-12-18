@@ -109,8 +109,10 @@ dmesg_dumper.ko
 dns_resolver.ko
 drm_display_helper.ko
 drm_dp_aux_bus.ko
+dump_binder.ko
 dump_display.ko
 dwc3-msm.ko
+dynamic_readahead.ko
 dynpf_scmi.ko
 eud.ko
 evacc-sun.ko
@@ -272,6 +274,7 @@ mi_fp.ko
 mi_memory.ko
 mi_mempool.ko
 mi_power.ko
+mi_reclaim.ko
 mi_stack.ko
 mi_thermal_interface.ko
 mi_trace.ko
@@ -280,6 +283,7 @@ mi_ubt_test.ko
 miev.ko
 mii.ko
 minidump.ko
+miscore.ko
 mitee_dlkm.ko
 mpam.ko
 mpam_msc.ko
@@ -316,6 +320,7 @@ nhc_mobility.ko
 nhc_routing.ko
 nhc_udp.ko
 nls_ucs2_utils.ko
+node_cache.ko
 ntsync.ko
 nuvolta_1652.ko
 nvmem_qcom-spmi-sdam.ko
@@ -327,6 +332,7 @@ panel_event_notifier.ko
 pci-msm-drv.ko
 pcie-pdc.ko
 pdr_interface.ko
+perf_actuator.ko
 perfmgr.ko
 phy-generic.ko
 phy-msm-m31-eusb2.ko
@@ -342,6 +348,7 @@ pinctrl-spmi-gpio.ko
 pinctrl-spmi-mpp.ko
 pinctrl-sun.ko
 pinctrl_lpi_dlkm.ko
+plat_common.ko
 platform_mpam.ko
 pm8941-pwrkey.ko
 pmic-glink-debug.ko
@@ -473,8 +480,10 @@ rmnet_wlan.ko
 rpmh-regulator.ko
 rproc_qcom_common.ko
 rsmc_driver.ko
+rss_monitor.ko
 rt_mod.ko
 rtc-pm8xxx.ko
+rtg.ko
 rtl8150.ko
 sc8581.ko
 sc8581_sy6541.ko
@@ -530,6 +539,7 @@ sync_fence.ko
 synx-driver.ko
 sys_pm_vx.ko
 sysmon_subsystem_stats.ko
+tango32.ko
 tas25xx_dlkm.ko
 tcsrcc-sun.ko
 tee.ko
@@ -557,6 +567,7 @@ usbserial.ko
 vcan.ko
 vcpu_stall_detector.ko
 videocc-sun.ko
+vip_sched.ko
 virtio_balloon.ko
 virtio_blk.ko
 virtio_console.ko
@@ -582,5 +593,7 @@ xhci-pci.ko
 xhci-sideband.ko
 xiaomi_touch.ko
 xiaomi_wifi_gpio.ko
+xr_qi.ko
+xr_qs.ko
 zram.ko
 zsmalloc.ko
