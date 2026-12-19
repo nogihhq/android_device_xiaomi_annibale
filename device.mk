@@ -4,6 +4,7 @@
 #
 
 # Generic ramdisk allow list
+PRODUCT_SOONG_ONLY := true
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 
 # Project ID Quota
