@@ -120,21 +120,23 @@ uwu_kernel {
 
 
 // --- vbmeta custom partitions: countrycode + pvmfw ---
-// avb_add_hash_footer is arch-common and provides FilesystemInfo{PartitionName, SignedOutputPath},
+// avb_add_hash_footer provides FilesystemInfo{PartitionName, SignedOutputPath},
 // so it works directly as a custom partition (BOARD_CUSTOMIMAGES_PARTITION_LIST).
 // Raw payload + stock salt -> hash descriptor digest matches the stock partition on device.
 avb_add_hash_footer {
     name: "countrycode",
-    src: "device/xiaomi/annibale/vbmeta/countrycode_raw.img",
+    src: "vbmeta/countrycode_raw.img",
     partition_name: "countrycode",
-    private_key: "external/avb/test/data/testkey_rsa2048.pem",
+    private_key: ":avb_testkey_rsa2048",
+    algorithm: "SHA256_RSA2048",
     salt: "38ac8394de6959352791dd61f8eb3817a652891da2f67de0ac1474c58f03d218",
 }
 
 avb_add_hash_footer {
     name: "pvmfw",
-    src: "device/xiaomi/annibale/vbmeta/pvmfw_raw.img",
+    src: "vbmeta/pvmfw_raw.img",
     partition_name: "pvmfw",
-    private_key: "external/avb/test/data/testkey_rsa2048.pem",
+    private_key: ":avb_testkey_rsa2048",
+    algorithm: "SHA256_RSA2048",
     salt: "cb5386ac015f46c860bc63a8753be5264ed02005727c2b271bdbf2046f3e699e",
 }
