@@ -226,6 +226,9 @@ BOARD_AVB_DTBO_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_DTBO_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
 BOARD_AVB_DTBO_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_DTBO_ROLLBACK_INDEX_LOCATION := 3
+# fsgen's add_img_to_target_files re-signs dtbo.img from PREBUILT_IMAGES using
+# avb_dtbo_add_hash_footer_args; propagate the rollback settings into it.
+BOARD_AVB_DTBO_ADD_HASH_FOOTER_ARGS := --rollback_index $(BOARD_AVB_DTBO_ROLLBACK_INDEX) --rollback_index_location $(BOARD_AVB_DTBO_ROLLBACK_INDEX_LOCATION)
 
 BOARD_AVB_RECOVERY_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_RECOVERY_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
@@ -281,3 +284,10 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Inherit the proprietary files
 include vendor/xiaomi/annibale/BoardConfigVendor.mk
+
+
+
+# --- vbmeta descriptors: pvmfw + countrycode via custom partitions (salt-correct) ---
+# avb_add_hash_footer (arch-common) signs raw payload with stock salt -> digest matches stock.
+BOARD_CUSTOMIMAGES_PARTITION_LIST += countrycode pvmfw
+# Do NOT set BOARD_AVB_<PART>_KEY_PATH (would force chain_partition instead of include).
