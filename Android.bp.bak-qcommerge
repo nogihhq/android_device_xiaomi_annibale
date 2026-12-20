@@ -1,0 +1,119 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+    imports: [
+        "hardware/google/interfaces",
+        "hardware/google/pixel/pixelstats",
+        "hardware/google/pixel/power-libperfmgr",
+        "hardware/lineage/interfaces/power-libperfmgr",
+        "hardware/qcom-caf/common/libqti-perfd-client",
+        "hardware/xiaomi"
+    ],
+}
+
+install_symlink {
+    name: "firmware_wlanmdsp.otaupdate_symlink",
+    vendor: true,
+    installed_location: "firmware/wlanmdsp.otaupdate",
+    symlink_target: "/data/vendor/firmware/wlanmdsp.mbn",
+}
+
+install_symlink {
+    name: "firmware_wlan_mac.bin_symlink",
+    vendor: true,
+    installed_location: "firmware/wlan/qca_cld/kiwi_v2/wlan_mac.bin",
+    symlink_target: "/mnt/vendor/persist/wlan/wlan_mac.bin",
+}
+
+install_symlink {
+    name: "firmware_WCNSS_qcom_cfg.ini_symlink",
+    vendor: true,
+    installed_location: "firmware/wlan/qca_cld/kiwi_v2/WCNSS_qcom_cfg.ini",
+    symlink_target: "/vendor/etc/wifi/kiwi_v2/WCNSS_qcom_cfg.ini",
+}
+
+mkdir {
+    name: "vendor_modem_firmware_mountpoint",
+    dir: "modem_firmware",
+    vendor: true,
+}
+
+uwu_kernel {
+    name: "kernel",
+    kernel_dir: "kernel/xiaomi/sm8750",
+    kernel_arch: "arm64",
+    image_name: "Image",
+    clang_version: "clang-r563880c",
+
+    config: {
+        defconfig: "gki_defconfig",
+        fragments: [
+            "vendor/sun_perf.config",
+            "vendor/xiaomi_sm8750_common.config",
+            "vendor/annibale_perf.config",
+            "vendor/annibale_consolidate.config",
+        ],
+    },
+
+    dtb: {
+        enabled: true,
+        target: "dtbs",
+        image_name: "dtb.img",
+        config: "configs/annibale-dtb.cfg",
+    },
+
+    dtbo: {
+        enabled: true,
+        target: "dtbs",
+        image_name: "dtbo.img",
+        config: "configs/annibale-dtbo.cfg",
+        page_size: 4096,
+    },
+
+    modules: {
+        enabled: true,
+        external_module_root: "kernel/xiaomi/sm8750-modules",
+        external_modules: [
+            "nxp/opensource/driver",
+            "qcom/opensource/mm-drivers/msm_ext_display",
+            "qcom/opensource/mm-drivers/hw_fence",
+            "qcom/opensource/mm-drivers/sync_fence",
+            "qcom/opensource/mmrm-driver",
+            "qcom/opensource/securemsm-kernel",
+            "st/opensource/driver",
+            "st/opensource/eSE-driver",
+            "qcom/opensource/synx-kernel",
+            "qcom/opensource/audio-kernel",
+            "qcom/opensource/camera-kernel",
+            "qcom/opensource/display-drivers/msm",
+            "qcom/opensource/touch-drivers",
+            "qcom/opensource/data-kernel/drivers/smem-mailbox",
+            "qcom/opensource/datarmnet-ext/mem",
+            "qcom/opensource/dataipa/drivers/platform/msm",
+            "qcom/opensource/wlan/platform",
+            "qcom/opensource/wlan/qcacld-3.0",
+            "qcom/opensource/dsp-kernel",
+        ],
+        prebuilt_modules_dirs: ["device/xiaomi/annibale/modules", "kernel/xiaomi/annibale-dist/modules"],
+        allow_missing_load: true,
+        vendor_dlkm_module_install_list: [
+            "device/xiaomi/annibale/configs/vendor_dlkm.modules.install",
+        ],
+        vendor_dlkm_module_load_list: [
+            "device/xiaomi/annibale/configs/vendor_dlkm.modules.load",
+        ],
+        vendor_ramdisk_module_install_list: [
+            "device/xiaomi/annibale/configs/vendor_boot.modules.install",
+        ],
+        vendor_ramdisk_module_load_list: [
+            "device/xiaomi/annibale/configs/vendor_boot.modules.load",
+        ],
+        vendor_dlkm_module_blocklist: "device/xiaomi/annibale/configs/vendor_dlkm.modules.blocklist",
+        vendor_ramdisk_module_blocklist: "device/xiaomi/annibale/configs/vendor_boot.modules.blocklist",
+        recovery_module_blocklist: "device/xiaomi/annibale/configs/vendor_boot.modules.blocklist",
+        auto_collect_deps: true,
+    },
+}
