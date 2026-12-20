@@ -133,7 +133,12 @@ avb_add_hash_footer {
 }
 
 avb_add_hash_footer {
-    name: "pvmfw",
+    // Named annibale_pvmfw: a root-namespace cc_binary "pvmfw"
+    // (packages/modules/Virtualization/guest/pvmfw) would shadow this module
+    // during bare-name lookup from fsgen. The partition name and output file
+    // name stay pvmfw via partition_name/filename.
+    name: "annibale_pvmfw",
+    filename: "pvmfw.img",
     src: "vbmeta/pvmfw_raw.img",
     partition_name: "pvmfw",
     private_key: ":avb_testkey_rsa2048",

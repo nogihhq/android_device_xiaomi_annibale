@@ -289,8 +289,9 @@ include vendor/xiaomi/annibale/BoardConfigVendor.mk
 
 # --- vbmeta descriptors: pvmfw + countrycode via custom partitions (salt-correct) ---
 # avb_add_hash_footer signs raw payload with stock salt -> digest matches stock.
-# pvmfw is referenced by qualified name: a cc_binary named pvmfw in the root
-# soong namespace (packages/modules/Virtualization/guest/pvmfw) would shadow our
-# module in the device/xiaomi/annibale namespace during bare-name lookup.
-BOARD_CUSTOMIMAGES_PARTITION_LIST += countrycode //device/xiaomi/annibale:pvmfw
+# Entries are soong module names (looked up by module name). The pvmfw module is
+# named annibale_pvmfw to avoid shadowing by the root-namespace cc_binary "pvmfw"
+# (packages/modules/Virtualization/guest/pvmfw); its partition_name/filename
+# properties keep the partition and image named pvmfw.
+BOARD_CUSTOMIMAGES_PARTITION_LIST += countrycode annibale_pvmfw
 # Do NOT set BOARD_AVB_<PART>_KEY_PATH (would force chain_partition instead of include).
