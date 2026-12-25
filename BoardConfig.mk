@@ -88,7 +88,12 @@ BOARD_KERNEL_CMDLINE := \
     sysctl.kernel.firmware_config.force_sysfs_fallback=1 \
     swinfo.fingerprint=$(LINEAGE_VERSION) \
     mtdoops.fingerprint=$(LINEAGE_VERSION) \
-    bootmonitor.fingerprint=$(LINEAGE_VERSION)
+    bootmonitor.fingerprint=$(LINEAGE_VERSION) \
+    block2mtd.block2mtd=/dev/block/by-name/oops,2097152,0 \
+    mtdoops.mtddev=0 \
+    mtdoops.record_size=2097152 \
+    mtdoops.dump_oops=1 \
+    printk.always_kmsg_dump=1
 
 BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
@@ -105,7 +110,7 @@ ANNIBALE_KERNEL_FROM_SOURCE ?= true
 ifeq ($(ANNIBALE_KERNEL_FROM_SOURCE),true)
 TARGET_KERNEL_VERSION := 6.6
 TARGET_NO_KERNEL_OVERRIDE := false
-# Qualcomm module trees live in kernel/xiaomi/sm8750-modules; entries are
+# Qualcomm module trees live in kernel/xiaomi/sm8750/external_modules; entries are
 # <dir>[:kbuild] relative to TARGET_KERNEL_EXT_MODULE_ROOT.
 
 BOARD_DTB_CFG := device/xiaomi/annibale/configs/annibale-dtb.cfg
@@ -125,7 +130,13 @@ PRODUCT_COPY_FILES += \
 	$(PREBUILT_PATH)/images/kernel:kernel
 
 # Kernel modules
-GKI_VERSION := 6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k
+# system_dlkm GKI module dir: prebuilt tree layout modules/system_dlkm/<ver>/
+# Auto-detect the versioned dir (sorted, first wins); ANNIBALE_SYSTEM_DLKM_VERSION overrides.
+ANNIBALE_SYSTEM_DLKM_VERSION ?=
+ifeq ($(strip $(ANNIBALE_SYSTEM_DLKM_VERSION)),)
+  ANNIBALE_SYSTEM_DLKM_VERSION := $(firstword $(sort $(notdir $(wildcard $(PREBUILT_PATH)/modules/system_dlkm/*-4k))))
+endif
+GKI_VERSION := $(ANNIBALE_SYSTEM_DLKM_VERSION)
 DLKM_MODULES_PATH := $(PREBUILT_PATH)/modules/vendor_dlkm
 RAMDISK_MODULES_PATH := $(PREBUILT_PATH)/modules/vendor_boot
 SYSTEM_DLKM_MODULES_PATH := $(PREBUILT_PATH)/modules/system_dlkm/$(GKI_VERSION)
@@ -288,10 +299,12 @@ include vendor/xiaomi/annibale/BoardConfigVendor.mk
 
 
 # --- vbmeta descriptors: pvmfw + countrycode via custom partitions (salt-correct) ---
-# avb_add_hash_footer signs raw payload with stock salt -> digest matches stock.
-# Entries are soong module names (looked up by module name). The pvmfw module is
-# named annibale_pvmfw to avoid shadowing by the root-namespace cc_binary "pvmfw"
-# (packages/modules/Virtualization/guest/pvmfw); its partition_name/filename
-# properties keep the partition and image named pvmfw.
-BOARD_CUSTOMIMAGES_PARTITION_LIST += countrycode annibale_pvmfw
-# Do NOT set BOARD_AVB_<PART>_KEY_PATH (would force chain_partition instead of include).
+# add_hash_footer signs the raw payload with the device salt -> the hash
+# descriptor digest matches the stock partition on device. Do NOT set
+# BOARD_AVB_<PART>_KEY_PATH (would force a chain_partition instead of the
+# hash descriptor being included into vbmeta).
+BOARD_CUSTOMIMAGES_PARTITION_LIST += countrycode pvmfw
+BOARD_AVB_COUNTRYCODE_ADD_HASH_FOOTER_ARGS := --salt 38ac8394de6959352791dd61f8eb3817a652891da2f67de0ac1474c58f03d218
+BOARD_AVB_PVMFW_ADD_HASH_FOOTER_ARGS := --salt cb5386ac015f46c860bc63a8753be5264ed02005727c2b271bdbf2046f3e699e
+BOARD_AVB_COUNTRYCODE_IMAGE_LIST := device/xiaomi/annibale/vbmeta/countrycode.img
+BOARD_AVB_PVMFW_IMAGE_LIST := device/xiaomi/annibale/vbmeta/pvmfw.img

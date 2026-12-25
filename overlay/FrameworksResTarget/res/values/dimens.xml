@@ -7,7 +7,7 @@
     <!-- Height of the status bar.
          Do not read this dimen directly. Use {@link SystemBarUtils#getStatusBarHeight} instead.
          -->
-    <dimen name="status_bar_height">150.0px</dimen>
+    <dimen name="status_bar_height">154.0px</dimen>
 
     <!-- The default height of the status bar used in {@link SystemBarUtils#getStatusBarHeight} to
          calculate the status bar height. -->
@@ -25,4 +25,10 @@
     <!-- Radius of the software rounded corners at the bottom of the display in its natural
         orientation. If zero, the value of rounded_corner_radius is used. -->
     <dimen name="rounded_corner_radius_bottom">@dimen/rounded_corner_radius</dimen>
+
+    <!-- Width and height of the back-gesture detection arc area (dp).
+         Runtime-read via MomentArcGestureConfig#readDefaultDp, so this RRO is effective.
+         Clamped in MomentArcGestureConfig: width 8..96dp, height 8..64dp. -->
+    <dimen name="config_momentArcGestureWidth">40dp</dimen>
+    <dimen name="config_momentArcGestureHeight">40dp</dimen>
 </resources>

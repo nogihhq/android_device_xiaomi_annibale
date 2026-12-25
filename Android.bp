@@ -56,6 +56,20 @@ uwu_kernel {
             "vendor/annibale_perf.config",
             "vendor/annibale_consolidate.config",
         ],
+        // External-module private keys: not in main-tree Kconfig, so they must be
+        // appended AFTER the final olddefconfig (fragments would be dropped).
+        overrides: [
+            "CONFIG_QCOM_KGSL=m",
+            "CONFIG_QCOM_KGSL_IDLE_TIMEOUT=80",
+            "CONFIG_QCOM_KGSL_SORT_POOL=y",
+            "CONFIG_QCOM_KGSL_CONTEXT_DEBUG=y",
+            "CONFIG_QCOM_KGSL_IOCOHERENCY_DEFAULT=y",
+            "CONFIG_QCOM_ADRENO_DEFAULT_GOVERNOR=\"msm-adreno-tz\"",
+            "CONFIG_QCOM_KGSL_SYNX=y",
+            "CONFIG_MSM_VIDC_SUN=y",
+            "CONFIG_MSM_SPCOM=m",
+            "CONFIG_MSM_SPSS_UTILS=m",
+        ],
     },
 
     dtb: {
@@ -74,9 +88,15 @@ uwu_kernel {
 
     modules: {
         enabled: true,
-        external_module_root: "kernel/xiaomi/sm8750-modules",
+        external_module_root: "kernel/xiaomi/sm8750/external_modules",
         external_modules: [
             "nxp/opensource/driver",
+            // Dependency order: datarmnet-ext/mem and dataipa/msm produce the
+            // Module.symvers that datarmnet/core modpost needs; core in turn
+            // produces the symvers used by perf/perf_tether/aps/offload/shs/wlan.
+            "qcom/opensource/datarmnet-ext/mem",
+            "qcom/opensource/dataipa/drivers/platform/msm",
+            "qcom/opensource/datarmnet/core",
             "qcom/opensource/mm-drivers/msm_ext_display",
             "qcom/opensource/mm-drivers/hw_fence",
             "qcom/opensource/mm-drivers/sync_fence",
@@ -90,13 +110,23 @@ uwu_kernel {
             "qcom/opensource/display-drivers/msm",
             "qcom/opensource/touch-drivers",
             "qcom/opensource/data-kernel/drivers/smem-mailbox",
-            "qcom/opensource/datarmnet-ext/mem",
-            "qcom/opensource/dataipa/drivers/platform/msm",
+            "qcom/opensource/datarmnet-ext/perf",
+            "qcom/opensource/datarmnet-ext/perf_tether",
+            "qcom/opensource/datarmnet-ext/aps",
+            "qcom/opensource/datarmnet-ext/offload",
+            "qcom/opensource/datarmnet-ext/sch",
+            "qcom/opensource/datarmnet-ext/shs",
+            "qcom/opensource/datarmnet-ext/wlan",
             "qcom/opensource/wlan/platform",
             "qcom/opensource/wlan/qcacld-3.0",
             "qcom/opensource/dsp-kernel",
+            "qcom/opensource/graphics-kernel",
+            "qcom/opensource/eva-kernel",
+            "qcom/opensource/video-driver/video",
+            "qcom/opensource/bt-kernel",
+            "qcom/opensource/fingerprint",
+            "qcom/opensource/spu-kernel",
         ],
-        prebuilt_modules_dirs: ["device/xiaomi/annibale/modules", "kernel/xiaomi/annibale-dist/modules"],
         allow_missing_load: true,
         vendor_dlkm_module_install_list: [
             "device/xiaomi/annibale/configs/vendor_dlkm.modules.install",
@@ -117,31 +147,3 @@ uwu_kernel {
     },
 }
 
-
-
-// --- vbmeta custom partitions: countrycode + pvmfw ---
-// avb_add_hash_footer provides FilesystemInfo{PartitionName, SignedOutputPath},
-// so it works directly as a custom partition (BOARD_CUSTOMIMAGES_PARTITION_LIST).
-// Raw payload + stock salt -> hash descriptor digest matches the stock partition on device.
-avb_add_hash_footer {
-    name: "countrycode",
-    src: "vbmeta/countrycode_raw.img",
-    partition_name: "countrycode",
-    private_key: ":avb_testkey_rsa2048",
-    algorithm: "SHA256_RSA2048",
-    salt: "38ac8394de6959352791dd61f8eb3817a652891da2f67de0ac1474c58f03d218",
-}
-
-avb_add_hash_footer {
-    // Named annibale_pvmfw: a root-namespace cc_binary "pvmfw"
-    // (packages/modules/Virtualization/guest/pvmfw) would shadow this module
-    // during bare-name lookup from fsgen. The partition name and output file
-    // name stay pvmfw via partition_name/filename.
-    name: "annibale_pvmfw",
-    filename: "pvmfw.img",
-    src: "vbmeta/pvmfw_raw.img",
-    partition_name: "pvmfw",
-    private_key: ":avb_testkey_rsa2048",
-    algorithm: "SHA256_RSA2048",
-    salt: "cb5386ac015f46c860bc63a8753be5264ed02005727c2b271bdbf2046f3e699e",
-}

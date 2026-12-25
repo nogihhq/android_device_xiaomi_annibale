@@ -4,7 +4,6 @@
 #
 
 # Generic ramdisk allow list
-PRODUCT_SOONG_ONLY := true
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 
 # Project ID Quota
@@ -563,3 +562,6 @@ PRODUCT_PACKAGES += \
 # Kernel
 PRODUCT_PACKAGES += \
     kernel
+
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.recovery.ui.margin_height=120
